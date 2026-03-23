@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - KFTECH</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for Terms of Service page */
+        .terms-section {
+            margin-bottom: 30px;
+        }
+
+        .terms-section h3 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 8px;
+        }
+
+        .terms-card {
+            background: var(--background);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .terms-card h4 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .terms-card p, .terms-card ul {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .terms-card ul {
+            padding-left: 20px;
+        }
+
+        .terms-card li {
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #fef3cd;
+            border: 1px solid #fde69a;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #92400e;
+        }
+
+        .warning-box h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode .terms-section h3 {
+            color: var(--light-green);
+            border-bottom-color: var(--light-green);
+        }
+
+        body.dark-mode .terms-card {
+            background: var(--dark-card);
+            border-color: var(--dark-border);
+        }
+
+        body.dark-mode .terms-card h4 {
+            color: var(--dark-text);
+        }
+
+        body.dark-mode .terms-card p, 
+        body.dark-mode .terms-card ul {
+            color: var(--dark-text-light);
+        }
+
+        body.dark-mode .warning-box {
+            background: #332701;
+            border-color: #665c00;
+            color: #ffd43b;
+        }
+
+        body.dark-mode .warning-box h4 {
+            color: #ffd43b;
+        }
+
+        /* Back button styles */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--background);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .btn-back {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            border-color: var(--dark-border);
+        }
+
+        body.dark-mode .btn-back:hover {
+            background: var(--dark-border);
+        }
+
+        .last-updated {
+            background: var(--border);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        body.dark-mode .last-updated {
+            background: var(--dark-border);
+            color: var(--dark-text-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Terms of Service</h1>
+                <p>Terms and conditions for using our services</p>
+            </div><br/>
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Calculator
+            </a>
+        </header>
+        
+        <main class="main-content">
+            <section class="section">
+                <div class="last-updated">
+                    <i class="fas fa-clock"></i> Last updated: December 2024
+                </div>
+
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Important Notice</h4>
+                    <p>This tool is designed for planning and estimation purposes only. Always consult with qualified healthcare IT professionals and follow your organization's policies and regulatory requirements when implementing storage solutions.</p>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-file-contract"></i> Acceptance of Terms</h3>
+                    <div class="terms-card">
+                        <p>By accessing and using the KFTECH DICOM PACS Storage Calculator ("the Service"), you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Service.</p>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-calculator"></i> Service Description</h3>
+                    <div class="terms-card">
+                        <p>The DICOM PACS Storage Calculator is a web-based tool that helps healthcare professionals estimate storage requirements for medical imaging data. The Service provides:</p>
+                        <ul>
+                            <li>Storage capacity calculations based on input parameters</li>
+                            <li>Compression ratio analysis</li>
+                            <li>Growth projection modeling</li>
+                            <li>Educational resources about DICOM standards</li>
+                        </ul>
+                        <p><strong>Disclaimer:</strong> All calculations are estimates and should be verified with actual implementation testing.</p>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-user"></i> User Responsibilities</h3>
+                    <div class="terms-card">
+                        <p>As a user of our Service, you agree to:</p>
+                        <ul>
+                            <li>Provide accurate input data for calculations</li>
+                            <li>Use the Service for lawful purposes only</li>
+                            <li>Not attempt to reverse engineer or modify the Service</li>
+                            <li>Comply with all applicable laws and regulations</li>
+                            <li>Maintain the confidentiality of any sensitive information</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-ban"></i> Prohibited Uses</h3>
+                    <div class="terms-card">
+                        <p>You may not use our Service:</p>
+                        <ul>
+                            <li>For any illegal or unauthorized purpose</li>
+                            <li>To transmit malicious code or viruses</li>
+                            <li>To collect or harvest personal information</li>
+                            <li>To interfere with or disrupt the Service</li>
+                            <li>For commercial resale without authorization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-gavel"></i> Intellectual Property</h3>
+                    <div class="terms-card">
+                        <p>All content, features, and functionality of the Service are owned by KFTECH and are protected by international copyright, trademark, and other intellectual property laws.</p>
+                        <p>You may:</p>
+                        <ul>
+                            <li>Use the Service for personal or internal business purposes</li>
+                            <li>Reference calculations in your planning documents</li>
+                        </ul>
+                        <p>You may not:</p>
+                        <ul>
+                            <li>Copy, modify, or create derivative works</li>
+                            <li>Use our trademarks without permission</li>
+                            <li>Redistribute the Service or its components</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-exclamation-circle"></i> Disclaimer of Warranties</h3>
+                    <div class="terms-card">
+                        <p>The Service is provided "as is" and "as available" without warranties of any kind, either express or implied. KFTECH does not warrant that:</p>
+                        <ul>
+                            <li>The Service will be uninterrupted or error-free</li>
+                            <li>Calculations will be 100% accurate</li>
+                            <li>The Service will meet your specific requirements</li>
+                            <li>Results will be suitable for clinical decision-making</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-balance-scale"></i> Limitation of Liability</h3>
+                    <div class="terms-card">
+                        <p>To the fullest extent permitted by law, KFTECH shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from:</p>
+                        <ul>
+                            <li>Your use or inability to use the Service</li>
+                            <li>Any errors or inaccuracies in calculations</li>
+                            <li>Decisions made based on calculator results</li>
+                            <li>Unauthorized access to or use of our servers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-sync-alt"></i> Changes to Terms</h3>
+                    <div class="terms-card">
+                        <p>We reserve the right to modify these Terms of Service at any time. We will notify users of significant changes by:</p>
+                        <ul>
+                            <li>Posting the updated terms on this page</li>
+                            <li>Updating the "Last Updated" date</li>
+                            <li>Providing notice through the Service when possible</li>
+                        </ul>
+                        <p>Continued use of the Service after changes constitutes acceptance of the modified terms.</p>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <h3><i class="fas fa-envelope"></i> Contact Information</h3>
+                    <div class="terms-card">
+                        <p>For questions about these Terms of Service, please contact us:</p>
+                        <p><strong>Email:</strong> <a href="mailto:info@kftechsols.com">info@kftechsols.com</a></p>
+                        <p><strong>Website:</strong> <a href="https://www.kftechsols.com" target="_blank">www.kftechsols.com</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="dicom-standards.html"><i class="fas fa-book"></i> DICOM Standards</a></li>
+                        <li><a href="compression-guide.html"><i class="fas fa-file-contract"></i> Compression Guide</a></li>
+                        <li><a href="best-practices.html"><i class="fas fa-star"></i> Best Practices</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:info@kftechsols.com"><i class="fas fa-envelope"></i> info@kftechsols.com</a></li>
+                        <li><a href="https://www.kftechsols.com" target="_blank"><i class="fas fa-globe"></i> www.kftechsols.com</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html"><i class="fas fa-gavel"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="https://fb.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com/company/kftechsols" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                       

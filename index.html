@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DICOM PACS Storage Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>DICOM PACS Storage Calculator</h1>
+                <p>Professional DICOM PACS storage planning tool for healthcare IT professionals</p>
+            </div>
+            <button id="themeToggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Modality Selection Section -->
+            <section class="section">
+                <h2>Select Imaging Modality</h2>
+                <div class="modality-grid" id="modalityGrid">
+                    <!-- Modality buttons will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Configuration Section -->
+            <section class="section">
+                <h2>Configuration Parameters</h2>
+                <div class="config-grid">
+                    <div class="config-group">
+                        <div class="config-item">
+                            <label for="studiesPerDay">Studies Per Day</label>
+                            <div class="input-group">
+                                <input type="number" id="studiesPerDay" value="50" min="1">
+                                <span class="unit">studies</span>
+                            </div>
+                        </div>
+                        
+                        <div class="config-item">
+                            <label for="imagesPerStudy">Images Per Study</label>
+                            <div class="input-group">
+                                <input type="number" id="imagesPerStudy" value="150" min="1">
+                                <span class="unit">images</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="config-group">
+                        <div class="config-item">
+                            <label for="avgImageSize">Avg Image Size</label>
+                            <div class="input-group">
+                                <input type="number" id="avgImageSize" value="0.5" step="0.1" min="0.1">
+                                <span class="unit">MB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="config-item">
+                            <label for="compressionRatio">Compression Ratio</label>
+                            <div class="input-group">
+                                <input type="number" id="compressionRatio" value="2.5" step="0.1" min="1">
+                                <span class="unit">:1</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="config-group">
+                        <div class="config-item">
+                            <label for="retentionPeriod">Retention Period</label>
+                            <div class="input-group">
+                                <input type="number" id="retentionPeriod" value="7" min="1">
+                                <span class="unit">years</span>
+                            </div>
+                        </div>
+                        
+                        <div class="config-item">
+                            <label for="growthRate">Annual Growth Rate</label>
+                            <div class="input-group">
+                                <input type="number" id="growthRate" value="10" step="0.1" min="0">
+                                <span class="unit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reset-section">
+                    <button id="resetBtn" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reset to Defaults
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="section">
+                <h2>Storage Requirements</h2>
+                <div class="results-grid">
+                    <!-- Uncompressed Storage -->
+                    <div class="storage-card">
+                        <h3>Uncompressed Storage</h3>
+                        <div class="storage-values">
+                            <div class="storage-item">
+                                <span class="label">Daily</span>
+                                <span class="value" id="dailyUncompressed">-</span>
+                            </div>
+                            <div class="storage-item">
+                                <span class="label">Monthly</span>
+                                <span class="value" id="monthlyUncompressed">-</span>
+                            </div>
+                            <div class="storage-item">
+                                <span class="label">Yearly</span>
+                                <span class="value" id="yearlyUncompressed">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compressed Storage -->
+                    <div class="storage-card">
+                        <h3>Compressed Storage</h3>
+                        <div class="storage-values">
+                            <div class="storage-item">
+                                <span class="label">Daily</span>
+                                <span class="value" id="dailyCompressed">-</span>
+                            </div>
+                            <div class="storage-item">
+                                <span class="label">Monthly</span>
+                                <span class="value" id="monthlyCompressed">-</span>
+                            </div>
+                            <div class="storage-item">
+                                <span class="label">Yearly</span>
+                                <span class="value" id="yearlyCompressed">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Savings Indicator -->
+                <div class="savings-card">
+                    <div class="savings-content">
+                        <div class="savings-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="savings-text">
+                            <div class="savings-label">Storage Savings</div>
+                            <div class="savings-value" id="savingsPercent">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Storage -->
+                <div class="total-card">
+                    <h3>Total Retention Storage</h3>
+                    <div class="total-value" id="totalRetention">-</div>
+                </div>
+
+                <!-- Growth Projection -->
+                <div class="projection-section">
+                    <h3>Storage Growth Projection</h3>
+                    <div class="projection-grid" id="projectionGrid">
+                        <!-- Projection years will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="section about-section">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Our DICOM PACS Calculator</h2>
+                        <p class="lead">Empowering healthcare professionals with precise storage planning solutions for medical imaging data.</p>
+                        
+                        <div class="features-grid">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Accurate Calculations</h4>
+                                    <p>Precise storage estimations based on DICOM standards and real-world imaging parameters.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Growth Projections</h4>
+                                    <p>Plan for future storage needs with annual growth rate projections and trend analysis.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-compress-arrows-alt"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Compression Analysis</h4>
+                                    <p>Understand the impact of different compression ratios on your storage requirements.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Modality Specific</h4>
+                                    <p>Tailored calculations for various medical imaging modalities with preset configurations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">12+</div>
+                            <div class="stat-label">Imaging Modalities</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">Healthcare Users</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">99.9%</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="dicom-standards.html"><i class="fas fa-book"></i> DICOM Standards</a></li>
+                        <li><a href="compression-guide.html"><i class="fas fa-file-contract"></i> Compression Guide</a></li>
+                        <li><a href="best-practices.html"><i class="fas fa-star"></i> Best Practices</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:info@kftechsols.com"><i class="fas fa-envelope"></i> info@kftechsols.com</a></li>
+                        <li><a href="https://www.kftechsols.com" target="_blank"><i class="fas fa-globe"></i> www.kftechsols.com</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html"><i class="fas fa-gavel"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+    <h4>Follow Us</h4>
+    <div class="social-links">
+        <a href="https://fb.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com/company/kftechsols" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://x.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="https://pinterest.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+    </div>
+</div>
+</div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025-2030 KFTECH. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+<script>
+    // Dark Mode Toggle
+    document.getElementById('themeToggle').addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        const icon = this.querySelector('i');
+        const text = this.querySelector('.theme-text');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            icon.className = 'fas fa-sun';
+            text.textContent = 'Light Mode';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            icon.className = 'fas fa-moon';
+            text.textContent = 'Dark Mode';
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // Check for saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('themeToggle').querySelector('i').className = 'fas fa-sun';
+        document.getElementById('themeToggle').querySelector('.theme-text').textContent = 'Light Mode';
+    }
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - KFTECH</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for Privacy Policy page */
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+        .policy-section h3 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 8px;
+        }
+
+        .policy-card {
+            background: var(--background);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .policy-card h4 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .policy-card p, .policy-card ul {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .policy-card ul {
+            padding-left: 20px;
+        }
+
+        .policy-card li {
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            background: #d1fae5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .contact-info h4 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode .policy-section h3 {
+            color: var(--light-green);
+            border-bottom-color: var(--light-green);
+        }
+
+        body.dark-mode .policy-card {
+            background: var(--dark-card);
+            border-color: var(--dark-border);
+        }
+
+        body.dark-mode .policy-card h4 {
+            color: var(--dark-text);
+        }
+
+        body.dark-mode .policy-card p, 
+        body.dark-mode .policy-card ul {
+            color: var(--dark-text-light);
+        }
+
+        body.dark-mode .contact-info {
+            background: #1a3a2e;
+            color: var(--dark-text);
+        }
+
+        body.dark-mode .contact-info h4 {
+            color: var(--light-green);
+        }
+
+        /* Back button styles */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--background);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .btn-back {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            border-color: var(--dark-border);
+        }
+
+        body.dark-mode .btn-back:hover {
+            background: var(--dark-border);
+        }
+
+        .last-updated {
+            background: var(--border);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        body.dark-mode .last-updated {
+            background: var(--dark-border);
+            color: var(--dark-text-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Privacy Policy</h1>
+                <p>How we protect and handle your data</p>
+            </div><br/>
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Calculator
+            </a>
+        </header>
+        
+        <main class="main-content">
+            <section class="section">
+                <div class="last-updated">
+                    <i class="fas fa-clock"></i> Last updated: December 2024
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-shield-alt"></i> Data Protection Commitment</h3>
+                    <div class="policy-card">
+                        <p>KFTECH is committed to protecting your privacy and ensuring the security of your data. This Privacy Policy explains how we collect, use, and protect information when you use our DICOM PACS Storage Calculator.</p>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-database"></i> Information We Collect</h3>
+                    <div class="policy-card">
+                        <h4>Calculator Input Data</h4>
+                        <p>Our storage calculator processes the following information locally in your browser:</p>
+                        <ul>
+                            <li>Studies per day</li>
+                            <li>Images per study</li>
+                            <li>Average image size</li>
+                            <li>Compression ratios</li>
+                            <li>Retention periods</li>
+                            <li>Growth rates</li>
+                        </ul>
+                        <p><strong>Important:</strong> All calculations are performed locally in your browser. No medical data or patient information is collected, stored, or transmitted to our servers.</p>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-cookie"></i> Cookies and Tracking</h3>
+                    <div class="policy-card">
+                        <p>We use minimal cookies to enhance your experience:</p>
+                        <ul>
+                            <li><strong>Theme Preference:</strong> Stores your dark/light mode preference</li>
+                            <li><strong>Analytics:</strong> Anonymous usage statistics to improve our services</li>
+                        </ul>
+                        <p>You can disable cookies through your browser settings, though this may affect some functionality.</p>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-chart-bar"></i> Analytics</h3>
+                    <div class="policy-card">
+                        <p>We use anonymous analytics to understand how our calculator is used. This helps us improve the tool and provide better features. Analytics data includes:</p>
+                        <ul>
+                            <li>Page views and usage patterns</li>
+                            <li>Feature usage statistics</li>
+                            <li>Browser and device information</li>
+                            <li>Geographic location (country level only)</li>
+                        </ul>
+                        <p>No personally identifiable information is collected through our analytics.</p>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-lock"></i> Data Security</h3>
+                    <div class="policy-card">
+                        <p>We implement appropriate security measures to protect your information:</p>
+                        <ul>
+                            <li>HTTPS encryption for all data transmission</li>
+                            <li>Regular security updates and monitoring</li>
+                            <li>Secure hosting infrastructure</li>
+                            <li>Limited data retention periods</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-user-shield"></i> Your Rights</h3>
+                    <div class="policy-card">
+                        <p>You have the right to:</p>
+                        <ul>
+                            <li>Access any personal information we hold about you</li>
+                            <li>Request correction of inaccurate information</li>
+                            <li>Request deletion of your personal data</li>
+                            <li>Opt-out of analytics tracking</li>
+                            <li>Export your data in a portable format</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h4><i class="fas fa-envelope"></i> Contact Us</h4>
+                    <p>If you have any questions about this Privacy Policy or our data practices, please contact us at:</p>
+                    <p><strong>Email:</strong> <a href="mailto:info@kftechsols.com">info@kftechsols.com</a></p>
+                    <p><strong>Website:</strong> <a href="https://www.kftechsols.com" target="_blank">www.kftechsols.com</a></p>
+                </div>
+
+                <div class="policy-section">
+                    <h3><i class="fas fa-sync-alt"></i> Policy Updates</h3>
+                    <div class="policy-card">
+                        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                        <p>We encourage you to review this Privacy Policy periodically for any changes.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="dicom-standards.html"><i class="fas fa-book"></i> DICOM Standards</a></li>
+                        <li><a href="compression-guide.html"><i class="fas fa-file-contract"></i> Compression Guide</a></li>
+                        <li><a href="best-practices.html"><i class="fas fa-star"></i> Best Practices</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:info@kftechsols.com"><i class="fas fa-envelope"></i> info@kftechsols.com</a></li>
+                        <li><a href="https://www.kftechsols.com" target="_blank"><i class="fas fa-globe"></i> www.kftechsols.com</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html"><i class="fas fa-gavel"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="https://fb.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com/company/kftechsols" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="https://pinterest.com/kftechsols" target="_blank" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025-2030 KFTECH. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
